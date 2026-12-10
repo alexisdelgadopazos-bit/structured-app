@@ -7,7 +7,9 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sendero.app",
+      "infoPlist": {}
     },
     "android": {
       "adaptiveIcon": {
@@ -16,10 +18,40 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.sendero.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "scheme": "sendero",
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "root": "./src/app"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Sendero usa tu ubicación para registrar tus rutas mientras grabas una actividad."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Sendero necesita acceso a tus fotos para añadirlas a tus rutas."
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-document-picker",
+        {}
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
     }
   }
 }
